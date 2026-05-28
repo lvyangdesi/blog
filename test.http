@@ -1,0 +1,56 @@
+### 创建文章
+POST http://localhost:8080/api/articles
+Content-Type: application/json
+
+{
+  "title": "我的第一篇博客",
+  "content": "今天开始学 Spring Boot！",
+  "author": "小明"
+}
+
+### 查询所有文章
+GET http://localhost:8080/api/articles
+
+### 查询单篇文章
+GET http://localhost:8080/api/articles/1
+
+### 更新文章
+PUT http://localhost:8080/api/articles/1
+Content-Type: application/json
+
+{
+  "title": "我的第一篇博客（已更新）"
+}
+
+### 删除文章
+DELETE http://localhost:8080/api/articles/1
+
+### 注册
+POST http://localhost:8080/api/auth/register
+Content-Type: application/json
+
+{
+  "username": "xiaoming",
+  "password": "123456",
+  "nickname": "小明"
+}
+
+### 登录
+POST http://localhost:8080/api/auth/login
+Content-Type: application/json
+
+{
+  "username": "123",
+  "password": "123"
+}
+### 按标题搜索
+GET http://localhost:8080/api/articles/search?title=Spring
+
+### 按作者搜索
+GET http://localhost:8080/api/articles/search?author=小明
+
+### 组合搜索
+GET http://localhost:8080/api/articles/search?title=Spring&author=小明
+
+### 空搜索（返回所有）
+GET http://localhost:8080/api/articles/search

@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的博客</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        /* 头部 - 欢迎消息放在这里 */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+
+        /* 用户信息栏 - 放在头部下方，页面上方 */
+        .user-bar {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            color: #333;
+        }
+
+        .welcome-text strong {
+            color: #667eea;
+        }
+
+        .logout-btn {
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* 登录/注册卡片 */
+        .auth-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .auth-tabs {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .auth-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 18px;
+            font-weight: 500;
+            color: #888;
+        }
+
+        .auth-tab.active {
+            color: #667eea;
+            border-bottom: 2px solid #667eea;
+            margin-bottom: -2px;
+        }
+
+        .auth-form {
+            display: none;
+        }
+
+        .auth-form.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+        }
+
+        .btn-danger {
+            background: #f56565;
+            color: white;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .search-bar {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            width: 150px;
+        }
+
+        .articles-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .article-title {
+            font-size: 24px;
+            margin-bottom: 12px;
+        }
+
+        .article-meta {
+            color: #888;
+            font-size: 14px;
+            margin-bottom: 16px;
+            display: flex;
+            gap: 16px;
+        }
+
+        .article-content {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .article-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+
+        .comments-section {
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid #eee;
+        }
+
+        .comments-title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 12px;
+        }
+
+        .comment-item {
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 12px;
+        }
+
+        .comment-author {
+            font-weight: 500;
+            color: #667eea;
+            margin-bottom: 4px;
+        }
+
+        .comment-form {
+            display: flex;
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .comment-input {
+            flex: 1;
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .loading, .empty {
+            text-align: center;
+            padding: 40px;
+            color: #888;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+<!-- 头部 -->
+<div class="header">
+    <h1>📝 我的博客</h1>
+    <p>分享技术，记录生活</p>
+</div>
+
+<!-- 用户栏（未登录时隐藏）-->
+<div id="userBar" class="user-bar hidden">
+    <div class="welcome-text">欢迎，<strong id="currentUser"></strong>！</div>
+    <button class="logout-btn" onclick="logout()">退出登录</button>
+</div>
+
+<div class="container">
+    <!-- 登录/注册区域（登录后隐藏）-->
+    <div id="authCard" class="auth-card">
+        <div class="auth-tabs">
+            <button class="auth-tab active" onclick="switchTab('login')">登录</button>
+            <button class="auth-tab" onclick="switchTab('register')">注册</button>
+        </div>
+
+        <div id="loginForm" class="auth-form active">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="loginUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="loginPassword" placeholder="请输入密码">
+            </div>
+            <button class="btn btn-primary" onclick="login()">登录</button>
+        </div>
+
+        <div id="registerForm" class="auth-form">
+            <div class="form-group">
+                <label>用户名</label>
+                <input type="text" id="regUsername" placeholder="请输入用户名">
+            </div>
+            <div class="form-group">
+                <label>密码</label>
+                <input type="password" id="regPassword" placeholder="请输入密码">
+            </div>
+            <div class="form-group">
+                <label>昵称</label>
+                <input type="text" id="regNickname" placeholder="请输入昵称">
+            </div>
+            <button class="btn btn-primary" onclick="register()">注册</button>
+        </div>
+    </div>
+
+    <!-- 博客内容（登录后显示）-->
+    <div id="blogContent" class="hidden">
+        <!-- 发布文章表单 -->
+        <div class="form-card">
+            <h2>✍️ 发布新文章</h2>
+            <div class="form-group">
+                <label>标题</label>
+                <input type="text" id="title" placeholder="请输入文章标题">
+            </div>
+            <div class="form-group">
+                <label>内容</label>
+                <textarea id="content" rows="5" placeholder="请输入文章内容..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="createArticle()">发布文章</button>
+        </div>
+
+        <!-- 搜索栏 -->
+        <div class="search-bar">
+            <input type="text" id="searchTitle" class="search-input" placeholder="搜索标题...">
+            <input type="text" id="searchAuthor" class="search-input" placeholder="搜索作者...">
+            <button class="btn btn-primary btn-sm" onclick="searchArticles()">搜索</button>
+            <button class="btn btn-sm" onclick="clearSearch()">清空</button>
+        </div>
+
+        <h2>📖 最新文章</h2>
+        <div id="articlesList" class="articles-grid">
+            <div class="loading">加载中...</div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const API_BASE = 'http://localhost:8080/api';
+    let currentToken = null;
+
+    // ========== 界面切换 ==========
+    function showAuth() {
+        document.getElementById('authCard').classList.remove('hidden');
+        document.getElementById('blogContent').classList.add('hidden');
+        document.getElementById('userBar').classList.add('hidden');
+    }
+
+    function showBlog() {
+        document.getElementById('authCard').classList.add('hidden');
+        document.getElementById('blogContent').classList.remove('hidden');
+        document.getElementById('userBar').classList.remove('hidden');
+        const user = localStorage.getItem('blog_user');
+        document.getElementById('currentUser').innerText = user || '用户';
+        loadArticles();
+    }
+
+    // ========== 注册/登录 ==========
+    function switchTab(tab) {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+
+        if (tab === 'login') {
+            document.querySelector('.auth-tab:first-child').classList.add('active');
+            document.getElementById('loginForm').classList.add('active');
+        } else {
+            document.querySelector('.auth-tab:last-child').classList.add('active');
+            document.getElementById('registerForm').classList.add('active');
+        }
+    }
+
+    async function register() {
+        const username = document.getElementById('regUsername').value.trim();
+        const password = document.getElementById('regPassword').value.trim();
+        const nickname = document.getElementById('regNickname').value.trim();
+
+        if (!username || !password) {
+            alert('用户名和密码不能为空');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/auth/register`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' ,'Authorization': 'Bearer ' + localStorage.getItem('token')},
+                body: JSON.stringify({ username, password, nickname: nickname || username })
+            });
+
+            if (response.ok) {
+                alert('注册成功！请登录');
+                switchTab('login');
+                document.getElementById('regUsername').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('regNickname').value = '';
+            } else {
+                const error = await response.json();
+                alert('注册失败：' + (error.message || '未知错误'));
+            }
+        } catch (error) {
+            alert('连接失败，请确认后端已启动');
+        }
+    }
+
+    async function login() {
+        const username = document.getElementById('loginUsername').value.trim();
+        const password = document.getElementById('loginPassword').value.trim();
+
+        if (!username || !password) {
+            alert('用户名和密码不能为空');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password })
+            });
+
+            if (response.ok) {
+                const data = await response.json();
+                localStorage.setItem('blog_token', data.token);
+                localStorage.setItem('blog_user', data.nickname || data.username);
+                showBlog();
+            } else {
+                const error = await response.json();
+                alert('登录失败：' + (error.message || '用户名或密码错误'));
+            }
+        } catch (error) {
+            alert('连接失败，请确认后端已启动');
+        }
+    }
+
+    function logout() {
+        localStorage.removeItem('blog_token');
+        localStorage.removeItem('blog_user');
+        showAuth();
+    }
+
+    // ========== 文章操作 ==========
+    async function loadArticles() {
+        try {
+            const response = await fetch(`${API_BASE}/articles`);
+            const articles = await response.json();
+            renderArticles(articles);
+        } catch (error) {
+            document.getElementById('articlesList').innerHTML = '<div class="empty">加载失败</div>';
+        }
+    }
+
+    async function searchArticles() {
+        const title = document.getElementById('searchTitle').value.trim();
+        const author = document.getElementById('searchAuthor').value.trim();
+
+        let url = `${API_BASE}/articles/search?`;
+        if (title) url += `title=${encodeURIComponent(title)}&`;
+        if (author) url += `author=${encodeURIComponent(author)}&`;
+
+        try {
+            const response = await fetch(url);
+            const articles = await response.json();
+            renderArticles(articles);
+        } catch (error) {
+            console.error('搜索失败', error);
+        }
+    }
+
+    function clearSearch() {
+        document.getElementById('searchTitle').value = '';
+        document.getElementById('searchAuthor').value = '';
+        loadArticles();
+    }
+
+    async function createArticle() {
+        const title = document.getElementById('title').value.trim();
+        const content = document.getElementById('content').value.trim();
+
+        if (!title || !content) {
+            alert('标题和内容不能为空');
+            return;
+        }
+
+        const token = localStorage.getItem('blog_token');
+        console.log("Token in createArticle:", token);  // ← 加这一行
+
+        try {
+            const response = await fetch(`${API_BASE}/articles`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${token}`
+                },
+                body: JSON.stringify({
+                    title,
+                    content,
+                    author: localStorage.getItem('blog_user')
+                })
+            });
+
+            if (response.ok) {
+                alert('发布成功！');
+                document.getElementById('title').value = '';
+                document.getElementById('content').value = '';
+                loadArticles();
+            } else {
+                alert('发布失败');
+            }
+        } catch (error) {
+            alert('发布失败');
+        }
+    }
+
+    const deleteArticle = async (id) => {
+        const token = localStorage.getItem('blog_token')
+        try {
+            const res = await axios.delete(`${API_BASE}/articles/${id}`, {
+                headers: { Authorization: `Bearer ${token}` }
+            })
+
+            if (res.data.success) {
+                ElMessage.success('删除成功')
+                await loadArticles()
+            } else {
+                ElMessage.error(res.data.message || '删除失败')
+            }
+        } catch (error) {
+            ElMessage.error('删除失败：' + (error.response?.data?.message || '网络异常'))
+        }
+    }
+
+    async function viewDetail(id) {
+        try {
+            const response = await fetch(`${API_BASE}/articles/${id}`);
+            const article = await response.json();
+            alert(`标题：${article.title}\n\n作者：${article.author}\n\n内容：\n${article.content}`);
+        } catch (error) {
+            alert('加载失败');
+        }
+    }
+
+    // ========== 评论操作 ==========
+    async function loadComments(articleId) {
+        try {
+            const response = await fetch(`${API_BASE}/comments/article/${articleId}`);
+            const comments = await response.json();
+            renderComments(articleId, comments);
+        } catch (error) {
+            console.error('加载评论失败');
+        }
+    }
+
+    function renderComments(articleId, comments) {
+        const container = document.getElementById(`comments-${articleId}`);
+        if (!container) return;
+
+        if (!comments || comments.length === 0) {
+            container.innerHTML = '<div class="comments-section"><div class="comments-title">💬 暂无评论</div></div>';
+            return;
+        }
+
+        container.innerHTML = `
+                <div class="comments-section">
+                    <div class="comments-title">💬 ${comments.length} 条评论</div>
+                    ${comments.map(comment => `
+                        <div class="comment-item">
+                            <div class="comment-author">${escapeHtml(comment.author)}</div>
+                            <div class="comment-content">${escapeHtml(comment.content)}</div>
+                            <div style="font-size: 12px; color: #aaa;">${formatDate(comment.createTime)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+    }
+
+    async function addComment(articleId) {
+        const author = document.getElementById(`commentAuthor-${articleId}`).value.trim();
+        const content = document.getElementById(`commentContent-${articleId}`).value.trim();
+
+        if (!content) {
+            alert('评论内容不能为空');
+            return;
+        }
+
+        try {
+            const response = await fetch(`${API_BASE}/comments/article/${articleId}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ author: author || '匿名', content })
+            });
+
+            if (response.ok) {
+                document.getElementById(`commentContent-${articleId}`).value = '';
+                loadComments(articleId);
+            }
+        } catch (error) {
+            alert('评论失败');
+        }
+    }
+
+    function renderArticles(articles) {
+        const container = document.getElementById('articlesList');
+
+        if (!articles || articles.length === 0) {
+            container.innerHTML = '<div class="empty">暂无文章，发布第一篇吧！</div>';
+            return;
+        }
+
+        container.innerHTML = articles.map(article => `
+                <div class="article-card" data-id="${article.id}">
+                    <h3 class="article-title">${escapeHtml(article.title)}</h3>
+                    <div class="article-meta">
+                        <span>✍️ ${escapeHtml(article.author || '匿名')}</span>
+                        <span>📅 ${formatDate(article.createTime)}</span>
+                    </div>
+                    <div class="article-content">${escapeHtml(article.content).substring(0, 200)}...</div>
+                    <div class="article-actions">
+                        <button class="btn btn-primary btn-sm" onclick="viewDetail(${article.id})">查看详情</button>
+                        <button class="btn btn-danger btn-sm" onclick="deleteArticle(${article.id})">删除</button>
+                    </div>
+                    <div id="comments-${article.id}" class="comments-section">
+                        <div class="comments-title">💬 加载评论中...</div>
+                    </div>
+                    <div class="comment-form">
+                        <input type="text" id="commentAuthor-${article.id}" placeholder="昵称" style="width: 100px;" class="comment-input">
+                        <input type="text" id="commentContent-${article.id}" placeholder="说点什么..." class="comment-input">
+                        <button class="btn btn-primary btn-sm" onclick="addComment(${article.id})">评论</button>
+                    </div>
+                </div>
+            `).join('');
+
+        articles.forEach(article => loadComments(article.id));
+    }
+
+    // ========== 工具函数 ==========
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function formatDate(dateStr) {
+        if (!dateStr) return '未知';
+        try {
+            const date = new Date(dateStr);
+            return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+        } catch(e) {
+            return dateStr;
+        }
+    }
+
+    // ========== 页面初始化 ==========
+    const savedToken = localStorage.getItem('blog_token');
+    if (savedToken) {
+        currentToken = savedToken;
+        showBlog();
+    } else {
+        showAuth();
+    }
+</script>
+</body>
+</html>
