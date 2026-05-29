@@ -1,4 +1,4 @@
-﻿package com.example.blog.init;
+package com.example.blog.init;
 
 import com.example.blog.entity.Article;
 import com.example.blog.service.ArticleService;

@@ -1,4 +1,4 @@
-﻿package com.example.blog.config;
+package com.example.blog.config;
 
 import org.springframework.ai.embedding.EmbeddingModel;
 import org.springframework.ai.vectorstore.SimpleVectorStore;
@@ -11,6 +11,7 @@ public class VectorStoreConfig {
 
     @Bean
     public VectorStore vectorStore(EmbeddingModel embeddingModel) {
-        return SimpleVectorStore.builder(embeddingModel).build();
+        // 旧版写法：直接 new
+        return new SimpleVectorStore(embeddingModel);
     }
 }
