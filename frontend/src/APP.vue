@@ -220,7 +220,7 @@ import axios from "axios"
 import { ElMessage } from "element-plus"
 import HeroSection from "./components/HeroSection.vue"
 import Sidebar from "./components/Sidebar.vue"
-import amiyaImg from "../阿米娅.png"
+// import amiyaImg from "../阿米娅.png"
 
 const API_BASE = "http://localhost:8080/api"
 const isLoggedIn = ref(false)
